@@ -1,0 +1,232 @@
+.macro-screen {
+  padding: 20px 24px;
+  overflow: auto;
+  gap: 11px;
+}
+.macro-top,
+.macro-countries,
+.macro-tabs,
+.macro-credit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.macro-screen h1 {
+  font-size: 28px;
+}
+.macro-screen a,
+.fred-dialog a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.macro-screen button:disabled,
+.fred-dialog button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.macro-countries {
+  gap: 4px;
+  border: var(--rule);
+  background: var(--surface);
+  border-radius: 7px;
+  padding: 4px;
+}
+.macro-tabs {
+  border-bottom: var(--rule);
+  min-height: 40px;
+}
+.macro-tabs button.active {
+  height: 40px;
+}
+.macro-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 9px;
+}
+.macro-cards button {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  white-space: normal;
+  text-align: left;
+  border: var(--rule);
+  padding: 10px 12px;
+  background: var(--surface);
+}
+.macro-cards button.chosen {
+  border-color: var(--accent);
+  background: #64e3ac13;
+}
+.macro-cards b {
+  font: 600 21px var(--mono);
+  color: var(--foreground);
+}
+.macro-cards b small {
+  display: inline;
+  font-size: 11px;
+}
+.macro-cards span {
+  min-height: 2em;
+}
+.macro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(315px, 32%);
+  gap: 12px;
+  flex: 1;
+  min-height: 320px;
+}
+.macro-panel {
+  border: var(--rule);
+  border-radius: 8px;
+  background: #14231e;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+.macro-panel-heading,
+.macro-regime {
+  padding: 12px 14px;
+}
+.macro-panel-heading {
+  border-bottom: var(--rule);
+}
+.macro-history {
+  display: flex;
+  flex-direction: column;
+}
+.macro-plot {
+  flex: 1;
+  min-height: 215px;
+  margin: 6px 10px;
+  overflow: hidden;
+}
+.macro-timestamp {
+  padding: 0 14px 10px;
+}
+.macro-regime-label {
+  display: block;
+  color: var(--accent);
+  font: 600 17px var(--font);
+  margin: 7px 0;
+}
+.macro-driver {
+  padding: 8px 0;
+  border-top: var(--rule);
+  margin-top: 8px;
+}
+.macro-driver strong {
+  display: block;
+  font: 600 16px var(--mono);
+  margin-top: 4px;
+}
+.macro-driver small,
+.macro-regime > small {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.macro-direction,
+.macro-unavailable {
+  font-size: 11px;
+  color: var(--accent);
+}
+.macro-unavailable {
+  color: var(--warning);
+}
+.macro-credit {
+  font-size: 11px;
+  color: var(--muted);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.macro-issues {
+  padding: 6px 12px;
+  background: var(--surface);
+  border: var(--rule);
+  border-radius: 5px;
+  color: var(--warning);
+  font-size: 12px;
+}
+.macro-issues summary,
+.macro-screen summary {
+  cursor: pointer;
+}
+.calendar-note {
+  padding: 4px 14px 6px;
+}
+.calendar-table {
+  overflow: auto;
+}
+.economic-calendar table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.economic-calendar :is(th, td) {
+  text-align: left;
+  padding: 10px 14px;
+  border-top: var(--rule);
+}
+.economic-calendar th {
+  color: var(--muted);
+  font-size: 12px;
+}
+.economic-calendar td:first-child,
+.economic-calendar td:last-child {
+  font: 12px var(--mono);
+}
+.economic-calendar label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.economic-calendar select,
+.fred-dialog input:not([type="checkbox"]) {
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  border: var(--rule);
+  border-radius: 5px;
+  padding: 7px;
+  margin-left: 6px;
+}
+.fred-dialog {
+  width: min(470px, 90vw);
+  max-width: none;
+}
+.fred-dialog .fred-links {
+  margin-bottom: 12px;
+}
+.fred-dialog label {
+  display: block;
+  font-size: 13px;
+}
+.fred-dialog input:not([type="checkbox"]) {
+  display: block;
+  margin: 5px 0 10px;
+  width: 100%;
+}
+.fred-dialog label.fred-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 15px;
+}
+@media (max-width: 1100px) {
+  .macro-screen {
+    padding: 12px;
+  }
+  .macro-top {
+    flex-wrap: wrap;
+  }
+  .macro-cards {
+    gap: 6px;
+  }
+  .macro-cards button {
+    padding: 8px;
+  }
+  header nav button {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  header .brand {
+    font-size: 20px;
+  }
+}

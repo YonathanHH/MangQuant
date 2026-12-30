@@ -1,0 +1,238 @@
+.research {
+  padding: 20px 24px;
+  overflow: auto;
+}
+.research-head,
+.research-universe,
+.research-filters,
+.overlay-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.research-head h1 {
+  font-size: 28px;
+}
+.research-universe {
+  gap: 4px;
+  background: var(--surface);
+  border: var(--rule);
+  padding: 4px;
+  border-radius: 7px;
+}
+.research-filters {
+  margin: 16px 0;
+  padding: 10px 13px;
+  background: var(--surface);
+  border: var(--rule);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+.research-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.research-filters input,
+.research-filters select,
+.research-overlay {
+  background: var(--background);
+  color: var(--foreground);
+  border: var(--rule);
+  border-radius: 5px;
+  padding: 6px;
+  font: inherit;
+}
+.research-filters input {
+  width: 138px;
+}
+.research-filters :is(input, select):focus-visible,
+.research-overlay:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.research-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 31%);
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+.research-results,
+.research-detail,
+.research-empty {
+  border: var(--rule);
+  border-radius: 8px;
+  background: #14231e;
+  min-height: 0;
+  min-width: 0;
+}
+.research-results {
+  display: flex;
+  flex-direction: column;
+}
+.research-count {
+  padding: 12px 14px;
+  border-bottom: var(--rule);
+  color: var(--muted);
+}
+.research-count .lucide {
+  color: var(--accent);
+}
+.research-table {
+  overflow: auto;
+}
+.research-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.research-table td,
+.research-table th {
+  border-bottom: var(--rule);
+  padding: 10px 11px;
+  text-align: right;
+  white-space: nowrap;
+  font: 12px var(--mono);
+}
+.research-table th:first-child {
+  text-align: left;
+}
+.research-table thead {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  color: var(--muted);
+  z-index: 1;
+}
+.research-table tbody tr {
+  cursor: pointer;
+}
+.research-table tbody tr:hover,
+.research-table tbody tr.current {
+  background: #64e3ac12;
+}
+.research-table tbody tr.current th {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.research-table tbody th button {
+  padding: 0;
+  color: var(--foreground);
+  font-weight: bold;
+}
+.research-table small {
+  font-family: var(--font);
+  white-space: normal;
+  font-size: 11px;
+}
+.research-detail,
+.research-empty {
+  padding: 14px;
+  overflow: auto;
+}
+.research-detail .row {
+  gap: 6px;
+}
+.research-detail .row button {
+  font-size: 12px;
+}
+.alpha-score {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px;
+  margin: 11px 0 6px;
+  background: var(--background);
+  border: var(--rule);
+  border-radius: 7px;
+}
+.alpha-score strong {
+  font: 600 22px var(--mono);
+  color: var(--accent);
+}
+.signal-list {
+  margin-top: 10px;
+}
+.signal {
+  border-top: var(--rule);
+  padding: 8px 0;
+}
+.signal small,
+.research-detail > small {
+  line-height: 1.4;
+  font-size: 12px;
+}
+.signal-inputs {
+  display: flex;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.signal-inputs b {
+  color: var(--foreground);
+}
+.indicator-values {
+  padding: 8px 0;
+  border-top: var(--rule);
+  color: var(--accent);
+}
+.indicator-values summary {
+  cursor: pointer;
+}
+.indicator-values dl > div {
+  display: contents;
+}
+.indicator-values dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  color: var(--muted);
+}
+.indicator-values dd {
+  margin: 0;
+  font: 12px var(--mono);
+  color: var(--foreground);
+  text-align: right;
+}
+.research-overlay {
+  font-size: 12px;
+}
+.overlay-legend {
+  margin: 4px 24px 1px;
+  font: 11px var(--mono);
+}
+.legend-a {
+  color: #95c9f5;
+}
+.legend-b {
+  color: var(--warning);
+}
+@media (max-width: 1100px) {
+  header nav {
+    gap: 4px;
+  }
+  .research {
+    padding: 13px;
+  }
+  .research-filters {
+    margin: 10px 0;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 740px) {
+  .research-head h1 {
+    font-size: 23px;
+  }
+  .research-filters {
+    padding: 7px 10px;
+  }
+  .research-table td,
+  .research-table th {
+    padding: 7px 9px;
+  }
+}

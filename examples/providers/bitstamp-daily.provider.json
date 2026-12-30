@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "bitstamp-daily",
+  "name": "Bitstamp daily candles",
+  "endpoint": "https://www.bitstamp.net/api/v2/ohlc/{symbol}/",
+  "markets": ["Crypto"],
+  "symbolFormat": "lowercaseAlphanumeric",
+  "query": { "step": "86400", "limit": "365", "exclude_current_candle": "true" },
+  "authentication": { "type": "none" },
+  "response": {
+    "rows": "/data/ohlc",
+    "date": "/timestamp",
+    "dateFormat": "unixSeconds",
+    "open": "/open",
+    "high": "/high",
+    "low": "/low",
+    "close": "/close",
+    "volume": "/volume"
+  }
+}

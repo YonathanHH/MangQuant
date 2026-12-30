@@ -1,0 +1,257 @@
+.portfolio-screen {
+  padding: 18px 24px;
+  overflow: auto;
+  gap: 12px;
+}
+.portfolio-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.portfolio-top h1 {
+  font-size: 28px;
+}
+.portfolio-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.portfolio-kpis > div,
+.concentration-values > div {
+  padding: 10px 12px;
+  background: var(--surface);
+  border: var(--rule);
+  border-radius: 6px;
+}
+.portfolio-kpis b,
+.concentration-values b {
+  display: block;
+  margin-top: 4px;
+  font: 600 17px var(--mono);
+  overflow-wrap: anywhere;
+}
+.portfolio-notice {
+  background: #e8b97013;
+  border: var(--rule);
+  border-radius: 6px;
+  color: var(--warning);
+  padding: 8px 12px;
+}
+.portfolio-tabs {
+  gap: 10px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-bottom: var(--rule);
+}
+.portfolio-tabs button.active {
+  height: 42px;
+}
+.portfolio-panel {
+  min-width: 0;
+  background: #14231e;
+  border: var(--rule);
+  border-radius: 8px;
+}
+.portfolio-panel-title {
+  padding: 12px 16px;
+  border-bottom: var(--rule);
+}
+.portfolio-panel label,
+.portfolio-editor label {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  min-width: 0;
+}
+.portfolio-panel :is(input:not([type="range"]), select),
+.portfolio-editor :is(input, select) {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: var(--rule);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+}
+.portfolio-panel :is(input, select):focus-visible,
+.portfolio-editor :is(input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.portfolio-table {
+  overflow: auto;
+}
+.portfolio-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.portfolio-table :is(th, td) {
+  padding: 10px 12px;
+  border-bottom: var(--rule);
+  font: 12px var(--mono);
+  text-align: right;
+  vertical-align: top;
+}
+.portfolio-table th:first-child {
+  text-align: left;
+}
+.portfolio-table th button {
+  padding: 0;
+  color: var(--accent);
+  font: 600 13px var(--mono);
+}
+.portfolio-table thead th {
+  color: var(--muted);
+  background: var(--surface);
+}
+.portfolio-table small {
+  font-size: 11px;
+}
+.portfolio-empty,
+.exposure-list,
+.drawdown-view,
+.stress-form,
+.stress-results {
+  padding: 12px 16px;
+}
+.portfolio-screen p {
+  margin: 0;
+  padding: 12px 16px;
+}
+.portfolio-empty p {
+  padding: 0 0 10px;
+}
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.concentration-panel {
+  grid-column: 1/-1;
+}
+.concentration-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 16px;
+}
+.drawdown-view .concentration-values,
+.stress-results .concentration-values {
+  padding: 0 0 10px;
+}
+.exposure-row {
+  padding: 8px 0;
+}
+.exposure-row .row strong {
+  min-width: 65px;
+  text-align: right;
+  color: var(--accent);
+  font: 600 13px var(--mono);
+}
+.exposure-meter {
+  height: 5px;
+  margin-top: 7px;
+  border-radius: 5px;
+  background: var(--border);
+  overflow: hidden;
+}
+.exposure-meter > div {
+  height: 100%;
+  background: var(--accent);
+}
+.portfolio-note {
+  padding: 4px 16px 12px;
+  line-height: 1.5;
+}
+.stress-form .portfolio-note {
+  padding: 4px 0 0;
+}
+.stress-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.drawdown-view svg {
+  width: 100%;
+  height: 173px;
+  display: block;
+  background: var(--background);
+  border: var(--rule);
+  border-radius: 5px;
+  margin: 10px 0 3px;
+}
+.drawdown-view input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.portfolio-editor {
+  width: min(830px, 94vw);
+  max-width: none;
+  max-height: 91vh;
+  overflow: auto;
+  background: #14231e;
+}
+.portfolio-editor fieldset {
+  border: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+.portfolio-fields,
+.portfolio-edit-row,
+.portfolio-fx {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.portfolio-fields {
+  grid-template-columns: 2fr 1fr 1.3fr;
+}
+.portfolio-add {
+  align-items: end;
+  margin: 15px 0;
+}
+.portfolio-add label {
+  flex: 1;
+}
+.portfolio-edit-row {
+  grid-template-columns: 1.2fr 1fr 1.3fr auto;
+  align-items: end;
+  border: var(--rule);
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.portfolio-fx {
+  border: var(--rule);
+  padding: 11px;
+  border-radius: 6px;
+}
+.editor-bottom {
+  border-top: var(--rule);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.portfolio-screen button:disabled,
+.portfolio-editor button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 1150px) {
+  header nav {
+    gap: 5px;
+  }
+  header nav .lucide {
+    display: none;
+  }
+  .portfolio-screen {
+    padding: 12px;
+  }
+  .portfolio-kpis b,
+  .concentration-values b {
+    font-size: 14px;
+  }
+}

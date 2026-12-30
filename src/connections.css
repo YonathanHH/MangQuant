@@ -1,0 +1,206 @@
+.connections {
+  width: min(630px, 90vw);
+  max-width: none;
+  background: #14231e;
+  max-height: 92vh;
+  overflow: auto;
+  padding: 24px;
+}
+.connections .tabs,
+.sources,
+.presets,
+.actions,
+.fields {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.connections .tabs {
+  margin: 14px 0 20px;
+  border-bottom: var(--rule);
+  height: 45px;
+}
+.connections fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.connections button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.connections small {
+  line-height: 1.5;
+}
+.sources {
+  margin-bottom: 16px;
+}
+.sources button,
+.credentials,
+.connections pre,
+.preview {
+  background: var(--background);
+  border: var(--rule);
+  padding: 14px;
+  border-radius: 7px;
+}
+.sources button {
+  display: block;
+  flex: 1;
+  color: var(--foreground);
+  text-align: left;
+}
+.sources button.current {
+  border-color: var(--accent);
+  background: #64e3ac0d;
+  color: var(--accent);
+}
+.connections input,
+.connections select {
+  font: 13px var(--mono);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 10px;
+  background: var(--background);
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+}
+.connections input:focus,
+.connections select:focus {
+  outline: 1px solid var(--accent);
+}
+.credentials .row {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.credentials input {
+  flex: 1;
+}
+.fields {
+  margin: 18px 0 10px;
+}
+.fields label {
+  flex: 2;
+}
+.fields label:last-child {
+  flex: 1;
+}
+.presets {
+  gap: 5px;
+  margin-bottom: 18px;
+  font: 12px var(--mono);
+}
+.actions {
+  margin-top: 20px;
+  border-top: var(--rule);
+  padding-top: 16px;
+  justify-content: space-between;
+}
+.primary {
+  background: var(--accent);
+  color: var(--background);
+  padding: 10px 14px;
+}
+.primary:hover {
+  background: #98f6ca;
+  color: var(--background);
+}
+.saved {
+  border-top: var(--rule);
+  padding: 8px 0;
+}
+.saved button:first-child {
+  text-align: left;
+  color: var(--foreground);
+}
+.library {
+  max-height: 45vh;
+  overflow: auto;
+  margin-top: 12px;
+}
+.connections p {
+  padding: 0;
+  margin: 10px 0;
+}
+.connections .preview {
+  color: var(--accent);
+}
+.filters {
+  flex-wrap: wrap;
+}
+.stock strong {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.stock small {
+  white-space: normal;
+}
+.stock {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr) auto;
+}
+header .connect {
+  color: var(--accent);
+  border: var(--rule);
+}
+@media (max-width: 1100px) {
+  header {
+    gap: 9px;
+    padding: 0 12px;
+  }
+  .brand {
+    margin-right: 5px;
+  }
+  .ohlc {
+    flex-wrap: wrap;
+  }
+  footer {
+    font-size: 10px;
+  }
+  .stock {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+}
+.extension-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.extension-upload,
+.extension-choose {
+  display: block;
+  margin-top: 8px;
+}
+.extension-manager small,
+.extension-choose + small {
+  overflow-wrap: anywhere;
+}
+.extension-preview {
+  border: var(--rule);
+  background: var(--background);
+  padding: 12px;
+  border-radius: 6px;
+}
+.extension-preview details {
+  margin: 8px 0;
+}
+.extension-preview summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 12px;
+}
+.extension-preview pre {
+  max-height: 24vh;
+  overflow: auto;
+  white-space: pre;
+}
+.extension-list {
+  max-height: 42vh;
+  overflow: auto;
+}
+.extension-item {
+  min-width: 0;
+}

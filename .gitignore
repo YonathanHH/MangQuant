@@ -1,0 +1,10 @@
+OneAlpha-legacy/
+.env*
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.local/
+portable/
+release/

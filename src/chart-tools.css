@@ -1,0 +1,49 @@
+.chart-workbench,
+.pine-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px 8px;
+  flex-wrap: wrap;
+  padding: 4px 19px;
+}
+.chart-workbench button {
+  font-size: 12px;
+}
+.chart-workbench button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.chart-workbench small {
+  font-size: 11px;
+  margin: 0;
+}
+.chart-drawing {
+  cursor: crosshair;
+}
+.pine-legend {
+  font: 11px var(--mono);
+}
+.pine-editor {
+  width: min(690px, 92vw);
+  max-width: none;
+}
+.pine-editor textarea {
+  width: 100%;
+  min-height: 225px;
+  resize: vertical;
+  background: var(--background);
+  color: var(--foreground);
+  border: var(--rule);
+  border-radius: 5px;
+  padding: 12px;
+  font: 13px/1.6 var(--mono);
+  tab-size: 2;
+  margin-bottom: 12px;
+}
+.pine-editor textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.pine-editor p {
+  padding: 0;
+}

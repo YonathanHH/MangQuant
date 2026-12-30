@@ -1,0 +1,20 @@
+{
+  "brand": "MangQuant",
+  "slug": "mangquant",
+  "tagline": "Local roots. Global markets.",
+  "descriptor": "Open-source financial intelligence",
+  "colors": {
+    "background": "#101C19",
+    "surface": "#1B2B23",
+    "foreground": "#F3E9D5",
+    "muted": "#A6BAAC",
+    "border": "#34483D",
+    "accent": "#64E3AC",
+    "terracotta": "#D9664B",
+    "positive": "#64E3AC",
+    "negative": "#F08D78",
+    "warning": "#E8B970",
+    "lightAccent": "#176B4C"
+  },
+  "fonts": {"brand":"Space Grotesk","terminal":"JetBrains Mono","body":"system-ui"}
+}

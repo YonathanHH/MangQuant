@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "strategy": {
+    "name": "Daily breakout",
+    "entry": {
+      "mode": "all",
+      "rules": [
+        { "indicator": "prior_high", "comparison": "above", "period": 20, "threshold": 0 }
+      ]
+    },
+    "exit": {
+      "mode": "all",
+      "rules": [
+        { "indicator": "prior_low", "comparison": "below", "period": 10, "threshold": 0 }
+      ]
+    }
+  }
+}
