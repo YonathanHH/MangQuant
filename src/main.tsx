@@ -771,6 +771,8 @@ function App({ assets: demo }: { assets: Asset[] }) {
           {showAI && (
             <div className="ai-slot" hidden={expanded}>
               <MangAI
+                key={asset.id}
+                onPine={chartTools.openPine}
                 label={symbol + (lab ? " · Backtest" : " · Chart")}
                 lab={lab}
                 draft={draftAI}

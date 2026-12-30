@@ -109,9 +109,15 @@ The alpha score sums four rule votes worth 25 points each. Each rule contributes
 
 ## Mang AI
 
+Mang AI renders Markdown headings, lists, emphasis, code and scrollable tables. Embedded HTML and remote images are disabled.
+
+- **Auto-draft strategy** asks for testable daily entry and exit rules. A second request sends the recommendation back to the same model to create a structured draft. The builder opens for review when validation succeeds. Both requests may count toward your provider quota.
+- **Draft from reply** sends one existing reply to its model for conversion. Use a recommendation with explicit, supported entry and exit rules. Check the assumptions before running a simulation.
+- **Write Pine** converts a reply into a price overlay. **Pine editor → Write with Mang AI** generates a script from a prompt, or revises your current code. Clear **Include current script** to send the prompt alone. Check the selected endpoint before generating. Review the preview and select **Use in editor**, then **Apply to chart**. Only the supported Pine subset is accepted.
+
 Open **Mang AI** and add an inference profile. The Ollama preset uses `http://localhost:11434/v1`. Start Ollama and enter the exact ID of a model installed there. For hosted or self-hosted OpenAI-compatible services, enter the API base URL, model ID and any required key. MangQuant appends `/chat/completions`. Remote endpoints use HTTPS. [Ollama chat completions](https://docs.ollama.com/api/openai-chat-completions)
 
-Open the context disclosure above the question box to review what is sent. Markets sends a summary of the visible chart range. Strategy Lab also sends the simulation rules, recorded results, recent trades and the selected trade. **Send** makes one request to the displayed endpoint. Follow-up questions are independent and use the current selection. Replies are shown for the current panel session. Profile settings are stored locally and keys are saved in the OS credential store.
+Open the context disclosure above the question box to review what is sent. Markets sends a summary of the visible chart range. Strategy Lab also sends the simulation rules, recorded results, recent trades and the selected trade. **Send** normally makes one request to the displayed endpoint. Follow-up questions are independent and use the current selection. Replies are shown for the current panel session. Profile settings are stored locally and keys are saved in the OS credential store.
 
 ## Explore
 

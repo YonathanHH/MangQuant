@@ -22,11 +22,13 @@ The two optional Rust integration tests use a temporary credential entry and liv
 
 ## Verify the candidate
 
-Use a test account with no existing MangQuant installation. Install the setup from `release/v1.0.0-r3`. Check the publisher, version, WebView2 loader on GNU builds, and installed license files. Run the following from the checkout against the installed executable.
+Use a test account with no existing MangQuant installation. Install the setup from `release/v1.0.0-r4`. Check the publisher, version, WebView2 loader on GNU builds, and installed license files. Run the following from the checkout against the installed executable.
 
 ```powershell
 node scripts/smoke-windows.mjs "$env:LOCALAPPDATA\MangQuant\mangquant.exe"
 ```
+
+Append `--ai` to test formatted replies, strategy conversion and Pine assistance against a loopback fixture. That optional check adds a temporary keyless profile and removes it afterward.
 
 This launches a temporary debugging session and WebView profile. The desktop app still uses the account's normal local database. The test previews synthetic CSV, exercises charts and a demo simulation, validates both JSON examples and reads local workspaces. It does not refresh providers. Close the app and verify removal through Windows Settings. Preserve existing app data unless deliberately testing deletion with disposable data.
 

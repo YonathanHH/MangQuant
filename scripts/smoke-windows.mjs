@@ -125,6 +125,11 @@ try {
   await rpc("decision_board", {
     limits: { minClosedTrades: 10, minReturnPct: 0, maxDrawdownPct: 25 },
   });
+  if (process.argv.includes("--ai")) {
+    const { smokeAI } = await import("./smoke-ai.mjs");
+    await click("Markets");
+    await smokeAI(page, rpc, click);
+  }
   expect(errors).toEqual([]);
   console.log(
     "Passed CSV preview, community examples and local workspace reads",

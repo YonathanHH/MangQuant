@@ -1,3 +1,5 @@
+import { AIReply } from "./AIReply";
+import { destination, pineDraft } from "./pineAI";
 import { useEffect, useRef, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { Sparkles, Send, Settings2, X } from "lucide-react";
@@ -12,6 +14,7 @@ type Exchange = {
   answer: Answer;
   model: string;
   contextLabel: string;
+  endpoint: string;
 };
 
 const local = {
@@ -33,6 +36,7 @@ export function MangAI({
   draft,
   setDraft,
   onDraft,
+  onPine,
   close,
 }: {
   context: string;
@@ -40,6 +44,7 @@ export function MangAI({
   lab: boolean;
   draft: boolean;
   setDraft: (draft: boolean) => void;
+  onPine: (script: string) => void;
   onDraft: (strategy: Strategy) => void;
   close: () => void;
 }) {
@@ -50,6 +55,15 @@ export function MangAI({
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
+  const [autoDraft, setAuto] = useState(false);
+  const [progress, status] = useState("");
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   const drafting = lab && draft;
   const preset = drafting
     ? "Enter when RSI 14 crosses below 30 and exit when it crosses above 65."
@@ -76,11 +90,52 @@ export function MangAI({
       .catch((e) => setError(String(e)));
   }, [desktop]);
   useEffect(() => {
-    bottom.current?.scrollIntoView({ block: "nearest" });
+    const thread = bottom.current?.parentElement;
+    if (thread)
+      thread.scrollTop = pending
+        ? thread.scrollHeight
+        : ((
+            Array.from(thread.querySelectorAll(".ai-exchange")).at(
+              -1,
+            ) as HTMLElement | null
+          )?.offsetTop ?? thread.scrollHeight);
   }, [exchanges, pending]);
   function select(id: number | undefined) {
     setSelected(id);
     if (id !== undefined) localStorage.setItem("mang-ai-profile", String(id));
+  }
+  async function convert(answer: Answer, kind: "strategy" | "pine") {
+    if (!active) return;
+    setPending(true);
+    setError("");
+    status(kind === "strategy" ? "Drafting strategy" : "Writing Pine");
+    try {
+      if (answer.truncated)
+        throw Error(
+          "The response is incomplete. Ask for a shorter recommendation.",
+        );
+      if (kind === "strategy") {
+        const draft = await invoke<Strategy>("ai_draft", {
+          ...destination(active),
+          description:
+            "Convert the recommendation into a testable strategy. Preserve the entry and exit rules.",
+          recommendation: answer.text,
+        });
+        if (mounted.current) onDraft(draft);
+      } else {
+        const script = await pineDraft(
+          active,
+          "Create an overlay for the price indicators in this recommendation.",
+          answer.text,
+        );
+        if (mounted.current) onPine(script);
+      }
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      status("");
+      setPending(false);
+    }
   }
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -96,7 +151,7 @@ export function MangAI({
           model: active.model,
           description: text,
         });
-        onDraft(strategy);
+        if (mounted.current) onDraft(strategy);
         ask("");
         return;
       }
@@ -104,14 +159,24 @@ export function MangAI({
         id: active.id,
         destination: active.endpoint,
         model: active.model,
-        question: text,
+        question: autoDraft
+          ? text +
+            "\nInclude a testable long-only strategy recommendation with explicit entry and exit rules, periods and thresholds for supported indicators."
+          : text,
         context,
       });
       setExchanges((rows) => [
         ...rows,
-        { question: text, answer, model: active.model, contextLabel: label },
+        {
+          question: text,
+          answer,
+          model: active.model,
+          contextLabel: label,
+          endpoint: active.endpoint,
+        },
       ]);
       ask("");
+      if (autoDraft && mounted.current) await convert(answer, "strategy");
     } catch (e) {
       setError(String(e));
     } finally {
@@ -221,7 +286,7 @@ export function MangAI({
                       <small>
                         {message.contextLabel} · {message.model}
                       </small>
-                      <p>{message.answer.text}</p>
+                      <AIReply text={message.answer.text} />
                       {message.answer.truncated && (
                         <small>
                           Response reached the model’s output limit.
@@ -232,10 +297,36 @@ export function MangAI({
                           {message.answer.total_tokens.toLocaleString()} tokens
                         </small>
                       )}
+                      {!message.answer.truncated &&
+                        message.endpoint === active.endpoint &&
+                        message.model === active.model && (
+                          <div className="ai-convert">
+                            <button
+                              type="button"
+                              disabled={pending}
+                              title="Send this reply to the selected model for editable rules"
+                              onClick={() =>
+                                convert(message.answer, "strategy")
+                              }
+                            >
+                              Draft from reply
+                            </button>
+                            <button
+                              type="button"
+                              disabled={pending}
+                              title="Send this reply to the selected model for an overlay"
+                              onClick={() => convert(message.answer, "pine")}
+                            >
+                              Write Pine
+                            </button>
+                          </div>
+                        )}
                     </div>
                   ))}
                 {pending && (
-                  <small role="status">Waiting for {active.name}…</small>
+                  <small role="status">
+                    {progress || "Waiting for"} {active.name}…
+                  </small>
                 )}
                 <div ref={bottom} />
               </div>
@@ -251,10 +342,23 @@ export function MangAI({
                     <pre>{context}</pre>
                   </details>
                 )}
+                {!drafting && (
+                  <label className="ai-auto">
+                    <input
+                      type="checkbox"
+                      checked={autoDraft}
+                      disabled={pending}
+                      onChange={(e) => setAuto(e.target.checked)}
+                    />
+                    Auto-draft strategy · 2 requests
+                  </label>
+                )}
                 <small className="ai-endpoint" title={active.endpoint}>
                   {drafting
                     ? "Send strategy description to"
-                    : "Send question and context to"}{" "}
+                    : autoDraft
+                      ? "Send question, context and follow-up draft request to"
+                      : "Send question and context to"}{" "}
                   {active.endpoint}
                 </small>
                 <textarea

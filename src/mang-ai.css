@@ -193,3 +193,156 @@
     display: none;
   }
 }
+.ai-thread {
+  position: relative;
+  min-width: 0;
+}
+.ai-reply {
+  font-size: 13px;
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+.ai-reply p {
+  white-space: normal;
+  padding: 0;
+  margin: 8px 0;
+}
+.ai-reply :is(h1, h2, h3, h4, h5, h6) {
+  font: 650 15px/1.4 var(--font);
+  margin: 16px 0 6px;
+  color: var(--accent);
+  letter-spacing: normal;
+}
+.ai-reply strong {
+  color: #f6efdc;
+  font-weight: 700;
+}
+.ai-reply :is(ul, ol) {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.ai-reply li {
+  margin: 4px 0;
+}
+.ai-reply li::marker {
+  color: var(--accent);
+}
+.ai-reply blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.ai-reply hr {
+  border: 0;
+  border-top: var(--rule);
+}
+.ai-reply code {
+  font: 12px/1.55 var(--mono);
+  color: #9ee9c9;
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+.ai-reply pre,
+.ai-table,
+.pine-assist pre {
+  max-width: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  border: var(--rule);
+  border-radius: 6px;
+  margin: 10px 0;
+}
+.ai-reply pre,
+.pine-assist pre {
+  padding: 10px;
+  background: var(--surface);
+}
+.ai-table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.ai-table :is(td, th) {
+  padding: 7px 8px;
+  vertical-align: top;
+  border-bottom: var(--rule);
+  min-width: 84px;
+  overflow-wrap: break-word;
+}
+.ai-table th {
+  color: var(--accent);
+  background: #1b342b;
+  text-align: left;
+}
+.ai-table tr:last-child td {
+  border: 0;
+}
+.ai-table tbody tr:nth-child(even) {
+  background: #ffffff05;
+}
+.ai-convert,
+.mang-ai .ai-auto {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.ai-convert button {
+  color: var(--accent);
+  font-size: 12px;
+  border: var(--rule);
+  padding: 6px 8px;
+}
+.ai-auto input {
+  accent-color: var(--accent);
+}
+.ai-compose {
+  max-height: 55%;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.ai-compose .down {
+  margin: 0 0 5px;
+  font-size: 12px;
+}
+.pine-assist {
+  margin: 0 0 14px;
+}
+.pine-assist summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.pine-assist summary svg {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.pine-assist input[type="text"],
+.pine-assist select {
+  width: 100%;
+  border: var(--rule);
+  background: var(--background);
+  border-radius: 5px;
+  padding: 8px;
+  margin: 8px 0;
+  color: var(--foreground);
+}
+.pine-assist pre {
+  max-height: 150px;
+  font: 12px/1.5 var(--mono);
+}
+.pine-assist small {
+  overflow-wrap: anywhere;
+}
+.pine-assist label {
+  font-size: 12px;
+}
+.pine-assist button:disabled {
+  opacity: 0.55;
+}

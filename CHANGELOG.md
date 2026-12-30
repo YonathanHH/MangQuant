@@ -1,8 +1,16 @@
 # MangQuant 1.0.0
 
-Windows x64 • Revision 3 • Apache-2.0
+Windows x64 • Revision 4 • Apache-2.0
 
-## New chart tools
+## Mang AI
+
+- Read formatted replies with bold text, tables, lists, headings and code.
+- Turn recommendations into editable Strategy Lab rules with **Draft from reply**. Optional **Auto-draft strategy** requests the rules automatically after a recommendation. This uses two inference requests.
+- Use **Write Pine** on a reply, or open **Write with Mang AI** in the Pine editor to generate or revise a supported price overlay. You choose when to apply it.
+
+Review generated rules and scripts before use. The model can make mistakes. Unsupported strategies and Pine features may be rejected.
+
+## Chart tools from revision 3
 
 - **Fib** draws seven price levels between two anchors, in either direction.
 - **Rectangle** highlights chart regions with a translucent fill and four resize handles.
@@ -16,7 +24,7 @@ Move, undo or delete these drawings from the existing chart workspace. The toolb
 - Preview drawings as you place them. Drag either end of a trendline to resize it or drag the line itself to reposition it. Horizontal levels can be dragged vertically.
 - Select a drawing to delete it, press Escape to cancel a drag, or undo an edit from the toolbar. Collapse the toolbar with the left chevron and reopen it with **Draw**.
 
-The app version stays at 1.0.0. Download the installer and checksums together from **v1.0.0-r3**. If Windows setup detects the same version, choose the reinstall option. Existing chart drawings use the same storage format.
+The app version stays at 1.0.0. Download the installer and checksums together from **v1.0.0-r4**. If Windows setup detects the same version, choose the reinstall option. Existing chart drawings use the same storage format.
 
 ## Start here
 

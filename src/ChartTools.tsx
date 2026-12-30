@@ -1,3 +1,4 @@
+import { PineAssistant } from "./PineAssistant";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ListFilter,
@@ -72,7 +73,7 @@ export function useChartTools(asset: Asset) {
     text: string;
     index?: number;
   }>();
-  const [showEditor, edit] = useState(false);
+  const [showEditor, edit] = useState<string>();
   const [source, apply] = useState(() => localStorage.getItem(scriptKey) ?? "");
   const [visible, show] = useState(true);
   const fallback = useMemo(() => readDrawings(asset), [asset.id]);
@@ -254,7 +255,7 @@ export function useChartTools(asset: Asset) {
           {visible ? "Hide plots" : "Show plots"}
         </button>
       )}
-      <button className="chosen" onClick={() => edit(true)}>
+      <button className="chosen" onClick={() => edit(source || starter)}>
         <Code2 />
         Pine editor
       </button>
@@ -292,8 +293,8 @@ export function useChartTools(asset: Asset) {
   ) : (
     showEditor && (
       <PineEditor
-        initial={source || starter}
-        close={() => edit(false)}
+        initial={showEditor}
+        close={() => edit(undefined)}
         apply={(next) => {
           try {
             localStorage.setItem(scriptKey, next);
@@ -302,7 +303,7 @@ export function useChartTools(asset: Asset) {
           }
           apply(next);
           show(true);
-          edit(false);
+          edit(undefined);
         }}
       />
     )
@@ -312,6 +313,7 @@ export function useChartTools(asset: Asset) {
     toolbar,
     legend,
     editor,
+    openPine: (script: string) => edit(script),
     drawings,
     plots: calculated.plots,
     onPoint: mode ? point : undefined,
@@ -405,6 +407,13 @@ function PineEditor({
         Price overlays with a subset of Pine Script syntax. Use OHLC, variables,
         moving averages, rolling highs and lows, and plot().
       </p>
+      <PineAssistant
+        code={code}
+        accept={(script) => {
+          setCode(script);
+          setError("");
+        }}
+      />
       <textarea
         aria-label="Pine script"
         value={code}

@@ -28,6 +28,7 @@ fn main() {
             quant::quant_scan,
             strategy::backtest,
             ai::ai_draft,
+            ai::ai_pine,
             macro_data::macro_snapshot,
             portfolio::portfolio_load,
             portfolio::portfolio_save,
