@@ -67,3 +67,53 @@
 .chart.drawing-hit canvas {
   cursor: move !important;
 }
+
+.annotation {
+  width: min(400px, 90vw);
+}
+.annotation input {
+  width: 100%;
+  margin: 16px 0;
+  border: var(--rule);
+  border-radius: 5px;
+  background: var(--background);
+  padding: 12px;
+}
+.annotation input:focus {
+  outline: 1px solid var(--accent);
+}
+.drawing-preview text {
+  font: 11px var(--mono);
+  paint-order: stroke;
+  stroke: #101c19;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.drawing-preview .note {
+  font: 600 14px var(--font);
+  stroke: none;
+}
+
+.chart-workbench {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  flex-shrink: 0;
+}
+.chart-workbench [role="status"] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+@media (max-width: 1340px) {
+  .chart-workbench {
+    gap: 3px;
+    padding-inline: 10px;
+  }
+  .chart-workbench button {
+    padding: 5px;
+    gap: 3px;
+  }
+}

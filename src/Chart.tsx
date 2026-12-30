@@ -150,7 +150,11 @@ export function Chart({
               axisLabelVisible: true,
             }),
           );
-        } else if (dates.has(item.from.time) && dates.has(item.to.time)) {
+        } else if (
+          item.kind === "trend" &&
+          dates.has(item.from.time) &&
+          dates.has(item.to.time)
+        ) {
           const trend = chart.addSeries(LineSeries, {
             color: "#64e3ac",
             lineWidth: 2,
@@ -174,9 +178,13 @@ export function Chart({
       chart,
       series,
       bars,
+      precision,
       () => editor.current,
     );
     refresh.current = interaction.refresh;
+    // Keep the SVG tools aligned during vertical price scaling and auto-fit.
+    const sync = { updateAllViews: interaction.refresh };
+    series.attachPrimitive(sync);
     let pointerStart: { x: number; y: number } | undefined;
     const record = (event: PointerEvent) => {
       pointerStart = { x: event.clientX, y: event.clientY };
@@ -296,6 +304,7 @@ export function Chart({
       onHover(bars.find((b) => b.time === p.time)),
     );
     return () => {
+      series.detachPrimitive(sync);
       interaction.dispose();
       cancelAnimationFrame(zoom);
       pane?.removeEventListener("pointerdown", record);

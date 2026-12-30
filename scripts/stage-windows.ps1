@@ -3,7 +3,7 @@ Set-Location (Split-Path $PSScriptRoot -Parent)
 if ($env:OS -ne 'Windows_NT') { throw 'Run this on Windows x64.' }
 $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
 $dir = "release/v$version"
-if ($version -eq "1.0.0") { $dir += "-r2" }
+if ($version -eq "1.0.0") { $dir += "-r3" }
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $setup = "MangQuant_${version}_x64-setup.exe"
 Copy-Item -LiteralPath "src-tauri/target/release/bundle/nsis/$setup" -Destination $dir

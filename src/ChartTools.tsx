@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ListFilter,
+  RectangleHorizontal,
+  Type,
   ChevronLeft,
   PencilRuler,
   Trash2,
@@ -16,8 +19,9 @@ import "./chart-tools.css";
 export type Anchor = { time: string; price: number };
 export type Drawing =
   | { kind: "level"; price: number }
-  | { kind: "trend"; from: Anchor; to: Anchor };
-type Mode = "level" | "trend" | null;
+  | { kind: "text"; at: Anchor; text: string }
+  | { kind: "trend" | "rectangle" | "fib"; from: Anchor; to: Anchor };
+type Mode = Drawing["kind"] | null;
 const scriptKey = "mangquant.pine.overlay";
 const storageKey = (asset: Asset) => "mangquant.chart.drawings:" + asset.id;
 const priceOK = (x: unknown) =>
@@ -35,7 +39,15 @@ function readDrawings(asset: Asset): Drawing[] {
           d &&
           (d.kind === "level"
             ? priceOK(d.price)
-            : d.kind === "trend" && validAnchor(d.from) && validAnchor(d.to)),
+            : d.kind === "text"
+              ? validAnchor(d.at) &&
+                typeof d.text === "string" &&
+                d.text.trim() &&
+                d.text.length <= 100
+              : ["trend", "rectangle", "fib"].includes(d.kind) &&
+                validAnchor(d.from) &&
+                validAnchor(d.to) &&
+                d.from.time !== d.to.time),
       )
       .slice(-100);
   } catch {
@@ -55,6 +67,11 @@ export function useChartTools(asset: Asset) {
   const history = useRef<Drawing[][]>([]);
   const [mode, select] = useState<Mode>(null);
   const [first, setFirst] = useState<Anchor>();
+  const [note, setNote] = useState<{
+    at: Anchor;
+    text: string;
+    index?: number;
+  }>();
   const [showEditor, edit] = useState(false);
   const [source, apply] = useState(() => localStorage.getItem(scriptKey) ?? "");
   const [visible, show] = useState(true);
@@ -72,6 +89,7 @@ export function useChartTools(asset: Asset) {
     select(null);
     setFirst(undefined);
     highlight(undefined);
+    setNote(undefined);
     history.current = [];
   }, [asset.id]);
   function choose(next: Mode) {
@@ -98,15 +116,22 @@ export function useChartTools(asset: Asset) {
     if (!priceOK(anchor.price)) return;
     if (mode === "level")
       commit([...drawings, { kind: "level", price: anchor.price }]);
-    else if (mode === "trend") {
+    else if (mode === "text") setNote({ at: anchor, text: "" });
+    else if (mode) {
       if (!first) {
         setFirst(anchor);
         return;
       }
-      if (first.time === anchor.time) return;
+      if (
+        first.time === anchor.time ||
+        (mode !== "trend" && first.price === anchor.price)
+      )
+        return;
       const [from, to] =
-        first.time < anchor.time ? [first, anchor] : [anchor, first];
-      commit([...drawings, { kind: "trend", from, to }]);
+        mode === "fib" || first.time < anchor.time
+          ? [first, anchor]
+          : [anchor, first];
+      commit([...drawings, { kind: mode, from, to }]);
     }
     select(null);
     setFirst(undefined);
@@ -128,6 +153,7 @@ export function useChartTools(asset: Asset) {
         commit(drawings.filter((_, i) => i !== selected));
     },
   };
+  const active = selected === undefined ? undefined : drawings[selected];
   const toolbar = (
     <div className="chart-workbench">
       <button
@@ -166,6 +192,25 @@ export function useChartTools(asset: Asset) {
             <Minus />
             Horizontal level
           </button>
+          {(
+            [
+              ["fib", "Fibonacci retracement", ListFilter],
+              ["rectangle", "Rectangle", RectangleHorizontal],
+              ["text", "Text", Type],
+            ] as const
+          ).map(([tool, label, Icon]) => (
+            <button
+              key={tool}
+              aria-pressed={mode === tool}
+              className={mode === tool ? "chosen" : ""}
+              onClick={() => choose(tool)}
+              title={label}
+              aria-label={label}
+            >
+              <Icon />
+              {tool === "fib" ? "Fib" : label}
+            </button>
+          ))}
           <button
             title="Undo last drawing"
             disabled={!drawings.length && !history.current.length}
@@ -177,6 +222,12 @@ export function useChartTools(asset: Asset) {
           </button>
         </>
       )}
+      {active?.kind === "text" && (
+        <button onClick={() => setNote({ ...active, index: selected })}>
+          <Type />
+          Edit text
+        </button>
+      )}
       {selected !== undefined && drawings[selected] && (
         <button title="Delete selected drawing" onClick={editing.remove}>
           <Trash2 />
@@ -186,11 +237,13 @@ export function useChartTools(asset: Asset) {
       {mode && (
         <>
           <small role="status">
-            {mode === "level"
-              ? "Click to place a price level."
-              : first
-                ? "Click a different candle to finish."
-                : "Click the first anchor."}
+            {mode === "text"
+              ? "Click to place text."
+              : mode === "level"
+                ? "Click to place a price level."
+                : first
+                  ? "Click a different candle to finish."
+                  : "Click the first anchor."}
           </small>
           <button onClick={() => choose(null)}>Cancel drawing</button>
         </>
@@ -225,21 +278,34 @@ export function useChartTools(asset: Asset) {
         </div>
       )
     ));
-  const editor = showEditor && (
-    <PineEditor
-      initial={source || starter}
-      close={() => edit(false)}
-      apply={(next) => {
-        try {
-          localStorage.setItem(scriptKey, next);
-        } catch {
-          /* keep script for this session */
-        }
-        apply(next);
-        show(true);
-        edit(false);
+  const editor = note ? (
+    <Annotation
+      initial={note.text}
+      close={() => setNote(undefined)}
+      save={(text) => {
+        const item: Drawing = { kind: "text", at: note.at, text };
+        if (note.index === undefined) commit([...drawings, item]);
+        else editing.replace(note.index, item);
+        setNote(undefined);
       }}
     />
+  ) : (
+    showEditor && (
+      <PineEditor
+        initial={source || starter}
+        close={() => edit(false)}
+        apply={(next) => {
+          try {
+            localStorage.setItem(scriptKey, next);
+          } catch {
+            /* keep script for this session */
+          }
+          apply(next);
+          show(true);
+          edit(false);
+        }}
+      />
+    )
   );
   return {
     editing,
@@ -252,6 +318,56 @@ export function useChartTools(asset: Asset) {
   };
 }
 
+function Annotation({
+  initial,
+  save,
+  close,
+}: {
+  initial: string;
+  save: (text: string) => void;
+  close: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [value, setValue] = useState(initial);
+  useEffect(() => {
+    dialog.current?.showModal();
+    dialog.current?.querySelector("input")?.select();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className="annotation"
+      aria-label="Text annotation"
+      onCancel={close}
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (value.trim()) save(value.trim());
+        }}
+      >
+        <h2>{initial ? "Edit text" : "Text annotation"}</h2>
+        <input
+          aria-label="Annotation text"
+          value={value}
+          placeholder="Add a chart note"
+          maxLength={100}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        <div className="row">
+          <small>{value.length}/100</small>
+          <div className="grow" />
+          <button type="button" onClick={close}>
+            Cancel
+          </button>
+          <button className="chosen" disabled={!value.trim()}>
+            Save text
+          </button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
 function PineEditor({
   initial,
   close,

@@ -19,6 +19,12 @@ See [Contributing](CONTRIBUTING.md) for the development workflow and [Windows re
 
 Choose **Trendline** and click two different candles to place its anchors. Choose **Horizontal level** and click a price. Move the pointer for a live preview. Drag a trendline endpoint to shorten, extend or rotate it. Drag the middle to move the line, or drag a horizontal level to change its price. Press **Esc** to cancel. Select a drawing and press **Delete** to remove it. **Undo last drawing** reverses edits during the current instrument session. The left chevron collapses the tools and **Draw** restores them. Drawings are saved locally per instrument and source.
 
+- **Fib** draws a Fibonacci retracement. Click the start of a move, then its end on a different candle. The first anchor is 100% and the second is 0%. The intermediate levels are 23.6%, 38.2%, 50%, 61.8% and 78.6%. Labels show the corresponding price and thin out when space is limited. Drag an endpoint to change the range or a level to move it.
+- **Rectangle** marks a time and price range. Click opposite corners, then drag any corner to resize or the interior to move.
+- **Text** places a note of up to 100 characters. Click a candle, enter the note and press Enter. Drag the label to move it or select it and choose **Edit text**.
+
+The most recent 100 drawings per instrument and source are saved on this device. Annotations use candle dates and prices, so changing the time range may put them outside the visible chart.
+
 **Pine editor** runs a small Pine Script syntax subset for price overlays. Start with `indicator("Name", overlay=true)`. Use one statement per line, standalone comments, OHLC inputs, variable assignments, `ta.sma`, `ta.ema`, `ta.highest`, `ta.lowest`, and `plot` with optional `title=` and `color=` arguments. Supported named colors include aqua, orange, blue, red, green, yellow, purple, and white. Hex RGB colors also work. **Load example** provides a working script. The last applied script stays on this device. TradingView strategies, external data requests, and arbitrary Pine code are outside this subset. [Pine overlay behavior](https://www.tradingview.com/pine-script-docs/faq/visuals/)
 
 ## Community ecosystem

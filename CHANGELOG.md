@@ -1,14 +1,22 @@
 # MangQuant 1.0.0
 
-Windows x64 • Revision 2 • Apache-2.0
+Windows x64 • Revision 3 • Apache-2.0
 
-## Watchlist and drawing updates
+## New chart tools
+
+- **Fib** draws seven price levels between two anchors, in either direction.
+- **Rectangle** highlights chart regions with a translucent fill and four resize handles.
+- **Text** adds editable notes at a candle and price.
+
+Move, undo or delete these drawings from the existing chart workspace. The toolbar stays on one row during placement so the chart does not shift. Drawings from earlier revisions are preserved. Older builds do not understand these new tools and may discard new shapes when saving changes.
+
+## Watchlist and drawing updates from revision 2
 
 - Open providers and CSV import with **+** next to Watchlist.
 - Preview drawings as you place them. Drag either end of a trendline to resize it or drag the line itself to reposition it. Horizontal levels can be dragged vertically.
 - Select a drawing to delete it, press Escape to cancel a drag, or undo an edit from the toolbar. Collapse the toolbar with the left chevron and reopen it with **Draw**.
 
-The app version stays at 1.0.0. Download the installer and checksums together from **v1.0.0-r2**. If Windows setup detects the same version, choose the reinstall option. Existing chart drawings use the same storage format.
+The app version stays at 1.0.0. Download the installer and checksums together from **v1.0.0-r3**. If Windows setup detects the same version, choose the reinstall option. Existing chart drawings use the same storage format.
 
 ## Start here
 

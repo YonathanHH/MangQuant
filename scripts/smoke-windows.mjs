@@ -76,6 +76,21 @@ try {
   await page.mouse.move(box.x + 225, box.y + 115, { steps: 5 });
   await page.mouse.up();
   await expect.poll(endpoint).not.toBe(oldEnd);
+  for (const [tool, kind] of [
+    ["Fibonacci retracement", "fib"],
+    ["Rectangle", "rectangle"],
+  ]) {
+    await click(tool);
+    await chart.click({ position: { x: 100, y: 45 } });
+    await chart.click({ position: { x: 320, y: 155 } });
+    await expect(chart.locator('[data-kind="' + kind + '"]')).toBeVisible();
+  }
+  await click("Text");
+  await chart.click({ position: { x: 270, y: 120 } });
+  await page.getByLabel("Annotation text").fill("Desktop note");
+  await click("Save text");
+  await expect(chart.locator(".note")).toHaveText("Desktop note");
+  console.log("Passed Fibonacci, rectangle and chart text");
   await click("Research");
   await click("Demo");
   await expect(page.locator("tbody tr")).toHaveCount(10);

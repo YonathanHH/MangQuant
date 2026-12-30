@@ -3,8 +3,8 @@ import type { Anchor, Drawing, useChartTools } from "./ChartTools";
 import type { Bar } from "./data";
 
 export type Editing = ReturnType<typeof useChartTools>["editing"];
-type Point = { x: number; y: number };
-type Hit = { index: number; part: "from" | "to" | "body" };
+import { shapeLayer, type Point, type Part } from "./drawingShapes";
+type Hit = { index: number; part: Part };
 type Drag = Hit & {
   pointer: number;
   start: Anchor;
@@ -17,6 +17,7 @@ export function enableEditing(
   chart: IChartApi,
   series: Pick<ISeriesApi<"Line">, "coordinateToPrice" | "priceToCoordinate">,
   bars: Bar[],
+  precision: number,
   state: () => { editing: Editing; drawings: Drawing[] },
 ) {
   const scale = chart.timeScale();
@@ -44,10 +45,18 @@ export function enableEditing(
       y = series.priceToCoordinate(a.price);
     return x === null || y === null ? undefined : { x, y };
   }
+  const shapes = shapeLayer(layer, coords, precision);
+  const preview = document.createElementNS(ns, "g");
+  layer.append(preview);
   function hit(p: Point): Hit | undefined {
     const { drawings } = state();
     for (let index = drawings.length - 1; index >= 0; index--) {
       const d = drawings[index];
+      if (d.kind !== "trend" && d.kind !== "level") {
+        const part = shapes.hit(d, p);
+        if (part) return { index, part };
+        continue;
+      }
       if (d.kind === "level") {
         const y = series.priceToCoordinate(d.price);
         if (y !== null && Math.abs(p.y - y) <= 6)
@@ -75,14 +84,31 @@ export function enableEditing(
     const { width, height } = chart.paneSize(0);
     layer.setAttribute("width", String(width));
     layer.setAttribute("height", String(height));
-    layer.replaceChildren();
+    preview.replaceChildren();
     const cursor = pointer && anchor(pointer);
     const hover = pointer && cursor && !editing.mode ? hit(pointer) : undefined;
     root.classList.toggle("drawing-hit", !!hover || !!drag);
     const index = drag?.index ?? hover?.index ?? editing.selected;
     let item =
       drag?.draft ?? (index !== undefined ? drawings[index] : undefined);
+    let items = drawings,
+      active = index;
+    if (drag?.draft)
+      items = drawings.map((d, i) => (i === drag?.index ? drag.draft! : d));
+    if (
+      cursor &&
+      editing.first &&
+      (editing.mode === "fib" || editing.mode === "rectangle")
+    ) {
+      active = drawings.length;
+      items = [
+        ...drawings,
+        { kind: editing.mode, from: editing.first, to: cursor },
+      ];
+    }
+    shapes.draw(items, active, width);
     if (editing.mode) {
+      if (editing.mode !== "level" && editing.mode !== "trend") return;
       if (!cursor) return;
       if (editing.mode === "level")
         item = { kind: "level", price: cursor.price };
@@ -90,7 +116,7 @@ export function enableEditing(
         item = { kind: "trend", from: editing.first, to: cursor };
       else return;
     }
-    if (!item) return;
+    if (!item || (item.kind !== "level" && item.kind !== "trend")) return;
     const level = item.kind === "level";
     const y =
       item.kind === "level" ? series.priceToCoordinate(item.price) : null;
@@ -119,7 +145,7 @@ export function enableEditing(
       "stroke-dasharray": level ? "6 4" : "none",
     }))
       line.setAttribute(key, String(value));
-    layer.append(line);
+    preview.append(line);
     for (const p of level ? [{ x: width / 2, y: a.y }] : [a, b]) {
       const c = document.createElementNS(ns, "circle");
       c.setAttribute("cx", String(p.x));
@@ -128,7 +154,7 @@ export function enableEditing(
       c.setAttribute("stroke", color);
       c.setAttribute("stroke-width", "2");
       c.setAttribute("fill", "#101c19");
-      layer.append(c);
+      preview.append(c);
     }
   }
   function down(e: PointerEvent) {
@@ -157,17 +183,34 @@ export function enableEditing(
       const price = original.price + dy;
       return price > 0 ? { kind: "level", price } : undefined;
     }
+    const delta = indices.get(end.time)! - indices.get(d.start.time)!;
+    if (original.kind === "text") {
+      const bar = bars[indices.get(original.at.time)! + delta],
+        price = original.at.price + dy;
+      return bar && price > 0
+        ? { ...original, at: { time: bar.time, price } }
+        : undefined;
+    }
     let { from, to } = original;
     if (d.part === "body") {
-      const delta = indices.get(end.time)! - indices.get(d.start.time)!;
       const left = bars[indices.get(from.time)! + delta],
         right = bars[indices.get(to.time)! + delta];
       if (!left || !right || Math.min(from.price, to.price) + dy <= 0) return;
       from = { time: left.time, price: from.price + dy };
       to = { time: right.time, price: to.price + dy };
     } else if (d.part === "from") from = end;
-    else to = end;
+    else if (d.part === "crossA") {
+      from = { ...from, time: end.time };
+      to = { ...to, price: end.price };
+    } else if (d.part === "crossB") {
+      to = { ...to, time: end.time };
+      from = { ...from, price: end.price };
+    } else to = end;
     if (from.time === to.time) return;
+    if (original.kind !== "trend")
+      return from.price !== to.price
+        ? { kind: original.kind, from, to }
+        : undefined;
     return from.time < to.time
       ? { kind: "trend", from, to }
       : { kind: "trend", from: to, to: from };

@@ -22,7 +22,7 @@ The two optional Rust integration tests use a temporary credential entry and liv
 
 ## Verify the candidate
 
-Use a test account with no existing MangQuant installation. Install the setup from `release/v1.0.0-r2`. Check the publisher, version, WebView2 loader on GNU builds, and installed license files. Run the following from the checkout against the installed executable.
+Use a test account with no existing MangQuant installation. Install the setup from `release/v1.0.0-r3`. Check the publisher, version, WebView2 loader on GNU builds, and installed license files. Run the following from the checkout against the installed executable.
 
 ```powershell
 node scripts/smoke-windows.mjs "$env:LOCALAPPDATA\MangQuant\mangquant.exe"
