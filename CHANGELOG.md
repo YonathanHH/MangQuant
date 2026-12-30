@@ -1,6 +1,14 @@
 # MangQuant 1.0.0
 
-First stable Windows x64 release • Apache-2.0
+Windows x64 • Revision 2 • Apache-2.0
+
+## Watchlist and drawing updates
+
+- Open providers and CSV import with **+** next to Watchlist.
+- Preview drawings as you place them. Drag either end of a trendline to resize it or drag the line itself to reposition it. Horizontal levels can be dragged vertically.
+- Select a drawing to delete it, press Escape to cancel a drag, or undo an edit from the toolbar. Collapse the toolbar with the left chevron and reopen it with **Draw**.
+
+The app version stays at 1.0.0. Download the installer and checksums together from **v1.0.0-r2**. If Windows setup detects the same version, choose the reinstall option. Existing chart drawings use the same storage format.
 
 ## Start here
 

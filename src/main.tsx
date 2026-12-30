@@ -16,6 +16,7 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   PanelLeft,
+  Plus,
   ChevronRight,
   Activity,
 } from "lucide-react";
@@ -241,7 +242,7 @@ function App({ assets: demo }: { assets: Asset[] }) {
         hide(false);
         requestAnimationFrame(() => input.current?.focus());
       }
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !e.defaultPrevented) {
         expand(false);
         search("");
         input.current?.blur();
@@ -407,6 +408,14 @@ function App({ assets: demo }: { assets: Asset[] }) {
               <div className="row">
                 <h2>Watchlist</h2>
                 <div className="grow" />
+                <button
+                  className="watch-add"
+                  aria-label="Add instrument"
+                  title="Add instrument"
+                  onClick={() => show(true)}
+                >
+                  <Plus />
+                </button>
                 <button title="Hide watchlist" onClick={() => hide(true)}>
                   <PanelLeft />
                 </button>
@@ -642,6 +651,7 @@ function App({ assets: demo }: { assets: Asset[] }) {
               drawings={chartTools.drawings}
               plots={chartTools.plots}
               onPoint={chartTools.onPoint}
+              editing={chartTools.editing}
               fillMarkers={fillMarkers}
               overlayMode={overlayMode}
               overlays={

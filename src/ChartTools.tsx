@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Code2, Minus, MoveUpRight, Undo2, X } from "lucide-react";
+import {
+  ChevronLeft,
+  PencilRuler,
+  Trash2,
+  Code2,
+  Minus,
+  MoveUpRight,
+  Undo2,
+  X,
+} from "lucide-react";
 import type { Asset } from "./data";
 import { compilePine, starter } from "./pine";
 import "./chart-tools.css";
@@ -39,6 +48,11 @@ export function useChartTools(asset: Asset) {
     id: string;
     items: Drawing[];
   }>();
+  const [collapsed, collapse] = useState(
+    localStorage.getItem("mangquant.tools.collapsed") === "true",
+  );
+  const [selected, highlight] = useState<number>();
+  const history = useRef<Drawing[][]>([]);
   const [mode, select] = useState<Mode>(null);
   const [first, setFirst] = useState<Anchor>();
   const [showEditor, edit] = useState(false);
@@ -57,12 +71,21 @@ export function useChartTools(asset: Asset) {
   useEffect(() => {
     select(null);
     setFirst(undefined);
+    highlight(undefined);
+    history.current = [];
   }, [asset.id]);
   function choose(next: Mode) {
+    highlight(undefined);
     select(next === mode ? null : next);
     setFirst(undefined);
   }
-  function commit(items: Drawing[]) {
+  function commit(items: Drawing[], remember = true) {
+    if (remember) {
+      history.current.push(drawings);
+      if (history.current.length > 50) history.current.shift();
+    }
+    highlight(undefined);
+    choose(null);
     const limited = items.slice(-100);
     try {
       localStorage.setItem(storageKey(asset), JSON.stringify(limited));
@@ -88,31 +111,78 @@ export function useChartTools(asset: Asset) {
     select(null);
     setFirst(undefined);
   }
+  const editing = {
+    mode,
+    first,
+    selected,
+    highlight,
+    replace(index: number, item: Drawing) {
+      commit(drawings.map((original, i) => (i === index ? item : original)));
+      highlight(index);
+    },
+    cancel() {
+      choose(null);
+    },
+    remove() {
+      if (selected !== undefined)
+        commit(drawings.filter((_, i) => i !== selected));
+    },
+  };
   const toolbar = (
     <div className="chart-workbench">
       <button
-        className={mode === "trend" ? "chosen" : ""}
-        aria-pressed={mode === "trend"}
-        onClick={() => choose("trend")}
+        title={collapsed ? "Show drawing tools" : "Collapse drawing tools"}
+        aria-expanded={!collapsed}
+        onClick={() => {
+          choose(null);
+          collapse(!collapsed);
+          localStorage.setItem("mangquant.tools.collapsed", String(!collapsed));
+        }}
       >
-        <MoveUpRight />
-        Trendline
+        {collapsed ? (
+          <>
+            <PencilRuler />
+            Draw
+          </>
+        ) : (
+          <ChevronLeft />
+        )}
       </button>
-      <button
-        className={mode === "level" ? "chosen" : ""}
-        aria-pressed={mode === "level"}
-        onClick={() => choose("level")}
-      >
-        <Minus />
-        Horizontal level
-      </button>
-      <button
-        title="Undo last drawing"
-        disabled={!drawings.length}
-        onClick={() => commit(drawings.slice(0, -1))}
-      >
-        <Undo2 />
-      </button>
+      {!collapsed && (
+        <>
+          <button
+            className={mode === "trend" ? "chosen" : ""}
+            aria-pressed={mode === "trend"}
+            onClick={() => choose("trend")}
+          >
+            <MoveUpRight />
+            Trendline
+          </button>
+          <button
+            className={mode === "level" ? "chosen" : ""}
+            aria-pressed={mode === "level"}
+            onClick={() => choose("level")}
+          >
+            <Minus />
+            Horizontal level
+          </button>
+          <button
+            title="Undo last drawing"
+            disabled={!drawings.length && !history.current.length}
+            onClick={() =>
+              commit(history.current.pop() ?? drawings.slice(0, -1), false)
+            }
+          >
+            <Undo2 />
+          </button>
+        </>
+      )}
+      {selected !== undefined && drawings[selected] && (
+        <button title="Delete selected drawing" onClick={editing.remove}>
+          <Trash2 />
+          Delete
+        </button>
+      )}
       {mode && (
         <>
           <small role="status">
@@ -172,6 +242,7 @@ export function useChartTools(asset: Asset) {
     />
   );
   return {
+    editing,
     toolbar,
     legend,
     editor,

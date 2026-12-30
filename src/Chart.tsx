@@ -14,6 +14,7 @@ import {
 } from "lightweight-charts";
 import type { Asset, Bar } from "./data";
 import type { Overlay, OverlayKey } from "./quant";
+import { enableEditing, type Editing } from "./drawingEditor";
 import type { Anchor, Drawing } from "./ChartTools";
 import type { Plot } from "./pine";
 
@@ -32,6 +33,7 @@ export function Chart({
   drawings,
   plots,
   onPoint,
+  editing,
 }: {
   asset: Asset;
   line: boolean;
@@ -45,16 +47,20 @@ export function Chart({
   fillMarkers?: Record<string, number>;
   drawings: Drawing[];
   plots: Plot[];
+  editing: Editing;
   onPoint?: (anchor: Anchor) => void;
   onVisible: (bounds: { from: string; to: string } | null) => void;
 }) {
   const el = useRef<HTMLDivElement>(null);
   const click = useRef(onPoint);
+  const editor = useRef({ editing, drawings });
+  const refresh = useRef<() => void>(() => {});
   const renderTools =
     useRef<(drawings: Drawing[], plots: Plot[]) => void>(null);
   useEffect(() => {
     click.current = onPoint;
-  }, [onPoint]);
+    editor.current = { editing, drawings };
+  }, [onPoint, editing, drawings]);
   useEffect(() => {
     const bars = asset.bars;
     const css = getComputedStyle(document.documentElement);
@@ -163,6 +169,14 @@ export function Chart({
     };
     // The chart groups rapid clicks into double-clicks. Drawings need each anchor.
     const pane = chart.panes()[0].getHTMLElement();
+    const interaction = enableEditing(
+      el.current!,
+      chart,
+      series,
+      bars,
+      () => editor.current,
+    );
+    refresh.current = interaction.refresh;
     let pointerStart: { x: number; y: number } | undefined;
     const record = (event: PointerEvent) => {
       pointerStart = { x: event.clientX, y: event.clientY };
@@ -282,6 +296,7 @@ export function Chart({
       onHover(bars.find((b) => b.time === p.time)),
     );
     return () => {
+      interaction.dispose();
       cancelAnimationFrame(zoom);
       pane?.removeEventListener("pointerdown", record);
       pane?.removeEventListener("click", place);
@@ -305,6 +320,7 @@ export function Chart({
   ]);
   useEffect(() => {
     renderTools.current?.(drawings, plots);
+    refresh.current();
   });
   return (
     <div ref={el} className={"chart" + (onPoint ? " chart-drawing" : "")} />

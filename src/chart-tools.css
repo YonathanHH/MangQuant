@@ -47,3 +47,23 @@
 .pine-editor p {
   padding: 0;
 }
+.watch-add {
+  color: var(--accent);
+  border: var(--rule);
+  padding: 4px;
+  margin-right: 5px;
+}
+.watch-add:hover {
+  background: #64e3ac1c;
+}
+.drawing-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+.chart.drawing-hit canvas {
+  cursor: move !important;
+}

@@ -25,7 +25,9 @@ try {
     if (app.exitCode !== null) throw Error("Desktop app exited during launch");
     let port;
     try {
-      port = Number(read(profile + "/EBWebView/DevToolsActivePort").split("\n")[0]);
+      port = Number(
+        read(profile + "/EBWebView/DevToolsActivePort").split("\n")[0],
+      );
     } catch {
       continue;
     }
@@ -50,6 +52,9 @@ try {
     timeout: 15000,
   });
   await expect(page.locator("h1")).toHaveText("BBCA");
+  await click("Add instrument");
+  await expect(page.locator(".connections")).toBeVisible();
+  await page.keyboard.press("Escape");
   await click("Pine editor");
   await click("Apply to chart");
   await expect(page.locator(".pine-legend")).toContainText("EMA 20");
@@ -57,6 +62,20 @@ try {
   for (const x of [150, 310])
     await page.locator(".chart").click({ position: { x, y: 100 + x / 10 } });
   await expect(page.getByTitle("Undo last drawing")).toBeEnabled();
+  const chart = page.locator(".chart");
+  const box = await chart.boundingBox();
+  const endpoint = () =>
+    page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem("mangquant.chart.drawings:BBCA"))[0].to
+          .time,
+    );
+  const oldEnd = await endpoint();
+  await page.mouse.move(box.x + 310, box.y + 131);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 225, box.y + 115, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(endpoint).not.toBe(oldEnd);
   await click("Research");
   await click("Demo");
   await expect(page.locator("tbody tr")).toHaveCount(10);

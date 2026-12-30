@@ -11,13 +11,13 @@ MangQuant 1.0 is a local-first desktop terminal for quantitative research. Explo
    Get-FileHash .\MangQuant_1.0.0_x64-setup.exe -Algorithm SHA256
    ```
 2. Run setup for your Windows account. The installer is unsigned. WebView2 may require an internet connection during setup.
-3. Open **Markets**, press **Ctrl K** and search for a ticker. **Data sources** connects providers or previews your CSV. Start with **Strategy Lab** to run a simulated backtest.
+3. Open **Markets**, press **Ctrl K** and search for a ticker. Click **+** beside **Watchlist** to connect a provider or import a CSV. The same controls are available in **Data sources**. Start with **Strategy Lab** to run a simulated backtest.
 
 See [Contributing](CONTRIBUTING.md) for the development workflow and [Windows releases](docs/windows-release.md) for packaging and verification.
 
 ## Chart tools
 
-Choose **Trendline** and click two different candles to place its anchors. Choose **Horizontal level** and click a price. **Undo last drawing** removes the most recent annotation for the selected instrument. Drawings are saved locally per instrument and source.
+Choose **Trendline** and click two different candles to place its anchors. Choose **Horizontal level** and click a price. Move the pointer for a live preview. Drag a trendline endpoint to shorten, extend or rotate it. Drag the middle to move the line, or drag a horizontal level to change its price. Press **Esc** to cancel. Select a drawing and press **Delete** to remove it. **Undo last drawing** reverses edits during the current instrument session. The left chevron collapses the tools and **Draw** restores them. Drawings are saved locally per instrument and source.
 
 **Pine editor** runs a small Pine Script syntax subset for price overlays. Start with `indicator("Name", overlay=true)`. Use one statement per line, standalone comments, OHLC inputs, variable assignments, `ta.sma`, `ta.ema`, `ta.highest`, `ta.lowest`, and `plot` with optional `title=` and `color=` arguments. Supported named colors include aqua, orange, blue, red, green, yellow, purple, and white. Hex RGB colors also work. **Load example** provides a working script. The last applied script stays on this device. TradingView strategies, external data requests, and arbitrary Pine code are outside this subset. [Pine overlay behavior](https://www.tradingview.com/pine-script-docs/faq/visuals/)
 
